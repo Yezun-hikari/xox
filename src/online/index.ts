@@ -3,6 +3,7 @@ import { configure, onAuthChange } from '@yezun/konto';
 import { registerScreen } from '../ui/router.ts';
 import { accountScreen } from './account.ts';
 import { onlineScreen } from './play.ts';
+import { headerLabel } from './status.ts';
 
 // Optional (e.g. local dev): point loginUrl()/accountUrl() at another account page than https://yezun.de/konto/.
 // Must run before the first SDK call; otherwise the SDK reads VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY itself.
@@ -27,10 +28,9 @@ const accountLink = document.querySelector<HTMLAnchorElement>('#account-link');
 if (accountLink) {
   const label = accountLink.querySelector<HTMLElement>('.account-name')!;
   onAuthChange((u) => {
-    const name = u && !u.isGuest ? u.username : null;
-    label.textContent = name ?? 'Anmelden';
-    if (name) {
-      accountLink.setAttribute('aria-label', `Konto: angemeldet als ${name}`);
+    label.textContent = headerLabel(u);
+    if (u && !u.isGuest) {
+      accountLink.setAttribute('aria-label', u.username ? `Konto: angemeldet als ${u.username}` : 'Konto: angemeldet');
       accountLink.title = 'Konto';
     } else {
       accountLink.removeAttribute('aria-label');

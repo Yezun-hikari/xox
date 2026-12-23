@@ -16,6 +16,6 @@
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
     "@supabase/supabase-js": "^2.119.0",
-    "@yezun/konto": "github:Yezun-hikari/konto#5925ac2ffc31580d38376e25832fa658157c7e85"
+    "@yezun/konto": "github:Yezun-hikari/konto#f3b42f2aab7a438ba7bb8f1301af1930d43399d2"
   }
 }

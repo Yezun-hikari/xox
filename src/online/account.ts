@@ -1,5 +1,6 @@
 import { accountUrl, currentUser, isConfigured, loginUrl, NOT_CONFIGURED, onAuthChange, ready } from '@yezun/konto';
 import type { Screen } from '../ui/router.ts';
+import { accountNote, statusText } from './status.ts';
 import { loadNickname, loadRating, nicknameForm, notConfigured, ratingText } from './api.ts';
 
 /**
@@ -39,7 +40,7 @@ export const accountScreen: Screen = {
       // status + links to the central account page (return to this page afterwards)
       const status = card('Status');
       const p = document.createElement('p');
-      p.textContent = !user ? 'Gast (noch nicht online gespielt)' : user.isGuest ? 'Gast' : `Angemeldet als ${user.username}`;
+      p.textContent = statusText(user);
       status.append(p);
       if (rating) {
         const r = document.createElement('p');
@@ -59,7 +60,7 @@ export const accountScreen: Screen = {
         );
       } else {
         status.append(
-          note('Passwort ändern, Wiederherstellungs-E-Mail, Abmelden und Konto löschen: auf der Konto-Seite von yezun.de.'),
+          note(accountNote(user)),
           link(accountUrl(), 'Konto verwalten', 'btn primary'),
         );
       }
@@ -71,7 +72,7 @@ export const accountScreen: Screen = {
     let shown: string | undefined;
     // token refreshes also fire auth events: only re-render (and wipe typed input) when the user really changed
     const unsub = onAuthChange((u) => {
-      const key = u ? `${u.id}:${u.username}` : '';
+      const key = u ? `${u.id}:${u.username}:${u.status}` : '';
       if (key !== shown) (shown = key), void render();
     });
     return () => {
